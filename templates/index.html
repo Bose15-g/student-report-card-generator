@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Report Generator</title>
+<link rel="stylesheet" href="/static/style.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+  <div class="hero-section">
+    <h1><i class="fas fa-graduation-cap"></i> Student Report Card Generator</h1>
+    <p class="hero-subtitle">Create professional student report cards with ease</p>
+  </div>
+
+  <div class="nav-links">
+    <a href="/all-reports" class="nav-link primary">
+      <i class="fas fa-chart-bar"></i> View All Reports
+    </a>
+    <a href="/dashboard" class="nav-link secondary">
+      <i class="fas fa-tachometer-alt"></i> Dashboard
+    </a>
+  </div>
+
+  <form action="/report" method="post" id="reportForm">
+    <div class="form-header">
+      <h2><i class="fas fa-user-plus"></i> Student Information</h2>
+      <p>Enter the student's basic details</p>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="id">
+          <i class="fas fa-id-card"></i> Student ID
+        </label>
+        <input type="text" id="id" name="id" placeholder="Enter Student ID" required>
+        <div class="input-feedback"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="name">
+          <i class="fas fa-user"></i> Student Name
+        </label>
+        <input type="text" id="name" name="name" placeholder="Enter Full Name" required>
+        <div class="input-feedback"></div>
+      </div>
+    </div>
+
+    <div class="form-header">
+      <h2><i class="fas fa-book"></i> Subject Marks</h2>
+      <p>Enter marks for each subject (0-100)</p>
+    </div>
+
+    <div class="subjects-grid">
+      <div class="subject-card">
+        <div class="subject-icon">
+          <i class="fas fa-calculator"></i>
+        </div>
+        <div class="subject-content">
+          <label for="maths">Mathematics</label>
+          <input type="number" id="maths" name="maths" placeholder="0-100" min="0" max="100" required>
+          <div class="input-feedback"></div>
+        </div>
+      </div>
+
+      <div class="subject-card">
+        <div class="subject-icon">
+          <i class="fas fa-atom"></i>
+        </div>
+        <div class="subject-content">
+          <label for="physics">Physics</label>
+          <input type="number" id="physics" name="physics" placeholder="0-100" min="0" max="100" required>
+          <div class="input-feedback"></div>
+        </div>
+      </div>
+
+      <div class="subject-card">
+        <div class="subject-icon">
+          <i class="fas fa-flask"></i>
+        </div>
+        <div class="subject-content">
+          <label for="chemistry">Chemistry</label>
+          <input type="number" id="chemistry" name="chemistry" placeholder="0-100" min="0" max="100" required>
+          <div class="input-feedback"></div>
+        </div>
+      </div>
+
+      <div class="subject-card">
+        <div class="subject-icon">
+          <i class="fas fa-language"></i>
+        </div>
+        <div class="subject-content">
+          <label for="english">English</label>
+          <input type="number" id="english" name="english" placeholder="0-100" min="0" max="100" required>
+          <div class="input-feedback"></div>
+        </div>
+      </div>
+
+      <div class="subject-card">
+        <div class="subject-icon">
+          <i class="fas fa-globe-asia"></i>
+        </div>
+        <div class="subject-content">
+          <label for="hindi">Hindi</label>
+          <input type="number" id="hindi" name="hindi" placeholder="0-100" min="0" max="100" required>
+          <div class="input-feedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" id="submitBtn">
+        <i class="fas fa-magic"></i> Generate Report Card
+      </button>
+      <button type="reset" class="btn-reset">
+        <i class="fas fa-redo"></i> Reset Form
+      </button>
+    </div>
+  </form>
+</div>
+
+<script>
+document.getElementById('reportForm').addEventListener('submit', function(e) {
+  const btn = document.getElementById('submitBtn');
+  const originalText = btn.innerHTML;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+  btn.disabled = true;
+
+  // Re-enable after 2 seconds (in case of error)
+  setTimeout(() => {
+    btn.innerHTML = originalText;
+    btn.disabled = false;
+  }, 2000);
+});
+
+// Real-time validation feedback
+document.querySelectorAll('input[type="number"]').forEach(input => {
+  input.addEventListener('input', function() {
+    const feedback = this.nextElementSibling;
+    const value = parseInt(this.value);
+
+    if (this.value === '') {
+      feedback.textContent = '';
+      feedback.className = 'input-feedback';
+      return;
+    }
+
+    if (value < 0 || value > 100) {
+      feedback.textContent = 'Marks must be between 0-100';
+      feedback.className = 'input-feedback error';
+    } else {
+      feedback.textContent = '✓ Valid';
+      feedback.className = 'input-feedback success';
+    }
+  });
+});
+</script>
+
+</body>
+</html>
